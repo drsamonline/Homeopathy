@@ -1,0 +1,25 @@
+CLASSICAL HOMEOPATHIC BIBLIOGRAPHY & PUBLIC-DOMAIN SOURCES
+Maintained by: Dr. Sohil Momin | www.drsamonline.github.com
+
+1. PUBLIC-DOMAIN CLASSICAL AUTHORITIES (PRE-1929 OPEN LITERATURE)
+- Organon of Medicine (6th Edition, 1921/1922 Public-Domain Text; § 1 - § 291 Digest)
+  Samuel Hahnemann, M.D. (1755 - 1843)
+- Materia Medica Pura (1811 - 1821) & The Chronic Diseases (1828)
+  Samuel Hahnemann, M.D.
+- Therapeutic Pocket Book & Complete Symptom Framework (1846)
+  Clemens von Boenninghausen, M.D. (1785 - 1864)
+- The Guiding Symptoms of Our Materia Medica (1879)
+  Constantine Hering, M.D. (1800 - 1880)
+- Keynotes and Characteristics with Comparisons (1898)
+  H.C. Allen, M.D.
+- Lectures on Homoeopathic Materia Medica (1905)
+  James Tyler Kent, A.M., M.D.
+- Pocket Manual of Homoeopathic Materia Medica & Repertory (9th Ed., 1927 Public Domain)
+  William Boericke, M.D.
+
+2. CURATED SOFTWARE & CLINICAL MODULES BY DR. SOHIL MOMIN
+- Bedside Materia Medica Compendium (104 Remedies) & Afflictions Repertory (145 Conditions)
+- Clinical Advisory, Software Workflow & Worked Case-Taking Monographs (ART-001 to ART-012)
+  Dr. Sohil Momin (www.drsamonline.github.com)
+- Principles of Homeopathy & Medical Educational Disclaimer
+  Educational Reference Edition (Open-Domain Literature Only; No Copyrighted Texts; No Statutory Medical Accreditation Claimed)

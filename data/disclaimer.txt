@@ -1,0 +1,19 @@
+MEDICAL & EDUCATIONAL DISCLAIMER
+Project: Homeopathy Clinical Knowledge Studio
+Modernized by: Dr. Sohil Momin | Website: www.drsamonline.github.com
+
+1. NATURE OF SOFTWARE:
+This application is designed as an educational wiki, study companion, and clinical
+reference tool for students, researchers, practitioners, and individuals seeking
+evidence-based homeopathic literature and comparative repertory knowledge.
+
+2. NOT A SUBSTITUTE FOR PROFESSIONAL MEDICAL CONSULTATION:
+The information and differential symptom matrices contained herein are compiled
+from classical historical homeopathic texts and modern clinical references. They
+are not intended to replace direct professional diagnosis, treatment, or clinical
+judgment by a licensed healthcare physician or medical practitioner.
+
+3. EMERGENCY AND CRITICAL CARE:
+In the event of acute medical emergencies, severe trauma, respiratory distress,
+anaphylaxis, high-grade unresponsive fevers, or life-threatening pathology, immediate
+emergency medical attention must be obtained without delay.

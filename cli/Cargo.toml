@@ -1,0 +1,25 @@
+[package]
+name = "homeopathy"
+version = "3.0.0"
+edition = "2021"
+description = "Modernized zero-dependency Homeopathy Clinical Knowledge Studio, Repertory, Organon & Case Companion CLI"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[lib]
+name = "homeopathy"
+path = "src/lib.rs"
+
+[[bin]]
+name = "homeopathy"
+path = "src/main.rs"
+
+[[bin]]
+name = "Homeopathy_GUI"
+path = "src/bin/homeopathy_gui.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
