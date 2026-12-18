@@ -5,7 +5,6 @@ from pathlib import Path
 from typing import Any
 
 from flask import Flask, Response, jsonify, render_template, request
-
 from homeopathy_store import (
     HomeopathyRunner,
     LocalClinicalStore,

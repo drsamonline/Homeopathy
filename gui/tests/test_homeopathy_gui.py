@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -10,14 +10,19 @@ GUI_DIR = Path(__file__).resolve().parents[1]
 if str(GUI_DIR) not in sys.path:
     sys.path.insert(0, str(GUI_DIR))
 
-from app import create_app  # noqa: E402
-from homeopathy_store import HomeopathyRunner, LocalClinicalStore, csv_safe_cell  # noqa: E402
+from app import create_app
+from homeopathy_store import HomeopathyRunner, LocalClinicalStore, csv_safe_cell
 
 
 @pytest.fixture()
 def client(tmp_path: Path):
     db_path = tmp_path / "test_studio.db"
     exe = Path(__file__).resolve().parents[2] / "cli" / "homeopathy.exe"
+    if not exe.is_file():
+        pytest.skip(
+            f"GUI tests drive the compiled CLI, which is missing at {exe}; "
+            "run `cargo build --release` in cli/ first (CI uploads it as an artifact)"
+        )
     app = create_app(
         runner=HomeopathyRunner(str(exe)),
         db_path=db_path,

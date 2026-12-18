@@ -29,9 +29,18 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
       - working-directory: cli
         run: cargo build --release --bin homeopathy --bin Homeopathy_GUI
+      # The Flask GUI tests drive the compiled CLI, so the binary has to reach the
+      # next job. Without this handoff the pytest step failed with exit code 1.
+      - name: Upload compiled CLI for the GUI test job
+        uses: actions/upload-artifact@v4
+        with:
+          name: homeopathy-cli
+          path: cli/target/release/homeopathy.exe
+          if-no-files-found: error
 
   flask-gui-and-docs:
     name: Flask SQLite GUI Tests, JS Syntax & Doc Guard
+    needs: rust-cli-and-launcher
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +50,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Fetch compiled CLI expected by gui/tests
+        uses: actions/download-artifact@v4
+        with:
+          name: homeopathy-cli
+          path: cli
       - run: python -m pip install --upgrade pip && pip install -r gui/requirements.txt
       - run: python -m pytest gui/tests -v
       - run: node --check gui/static/app.js

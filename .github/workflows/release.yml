@@ -1,0 +1,79 @@
+name: Release Windows x64
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    name: Build Portable Homeopathy Studio & Publish Release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Install Python 3.11 & Node 20
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build CLI (GUI tests drive it)
+        shell: pwsh
+        run: cargo build --release --manifest-path cli/Cargo.toml --bin homeopathy
+      - shell: pwsh
+        run: Copy-Item cli/target/release/homeopathy.exe cli/homeopathy.exe -Force
+
+      - name: Run all test gates
+        shell: pwsh
+        run: |
+          cargo test --manifest-path cli/Cargo.toml
+          cargo clippy --manifest-path cli/Cargo.toml --all-targets -- -D warnings
+          pip install -r gui/requirements.txt
+          python -m pytest gui/tests -v
+          node --check gui/static/app.js
+          python docs/check_docs.py
+
+      - name: Build & stage portable Homeopathy Studio
+        shell: pwsh
+        run: .\scripts\build_release.ps1 -OutDir dist
+
+      - name: Create archive and SHA-256 checksums
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/Homeopathy_Studio/* -DestinationPath dist/Homeopathy-Studio-win64.zip -Force
+          $targets = @(
+            'dist/Homeopathy-Studio-win64.zip',
+            'dist/Homeopathy_Studio/homeopathy.exe',
+            'dist/Homeopathy_Studio/Homeopathy_GUI.exe'
+          )
+          $lines = foreach ($f in $targets) {
+            if (Test-Path $f) {
+              $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLowerInvariant()
+              "$h  $(Split-Path $f -Leaf)"
+            }
+          }
+          $lines | Set-Content dist/SHA256SUMS.txt -Encoding ASCII
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name == 'main' && 'latest' || github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/Homeopathy-Studio-win64.zip
+            dist/Homeopathy-Studio/homeopathy.exe
+            dist/Homeopathy-Studio/Homeopathy_GUI.exe
+            dist/SHA256SUMS.txt

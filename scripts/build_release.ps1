@@ -4,12 +4,17 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 $CliDir = Join-Path $RepoRoot "cli"
 $GuiDir = Join-Path $RepoRoot "gui"
 
-$LlvmBin = "C:\Tools\llvm-mingw\llvm-mingw-20261202-ucrt-x86_64\bin"
-$LlvmClang = Join-Path $LlvmBin "x86_64-w64-mingw32-clang.exe"
-$LlvmStrip = Join-Path $LlvmBin "llvm-strip.exe"
+# Optional llvm-mingw fallback: used only when a clang for the gnullvm triple is found.
+# Point $env:LLVM_MINGW_BIN at a custom install, otherwise PATH is searched.
+$LlvmBin = if ($env:LLVM_MINGW_BIN) { $env:LLVM_MINGW_BIN } else {
+    $found = Get-Command "x86_64-w64-mingw32-clang.exe" -ErrorAction SilentlyContinue
+    if ($found) { Split-Path -Parent $found.Source } else { "" }
+}
+$LlvmClang = if ($LlvmBin) { Join-Path $LlvmBin "x86_64-w64-mingw32-clang.exe" } else { "" }
+$LlvmStrip = if ($LlvmBin) { Join-Path $LlvmBin "llvm-strip.exe" } else { "" }
 $TargetTriple = ""
-if (Test-Path $LlvmClang) {
-    $env:PATH = "G:\Users\Admin\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin;$LlvmBin;G:\Users\Admin\.cargo\bin;" + $env:PATH
+if ($LlvmClang -and (Test-Path $LlvmClang)) {
+    $env:PATH = "$LlvmBin;$(Join-Path $env:USERPROFILE '.cargo\bin');" + $env:PATH
     $env:CARGO_BUILD_TARGET = "x86_64-pc-windows-gnullvm"
     $env:CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER = $LlvmClang
     $TargetTriple = "x86_64-pc-windows-gnullvm"
