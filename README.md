@@ -16,12 +16,14 @@ Standalone zero-dependency Rust binaries (<code>homeopathy.exe</code> &amp; <cod
   <img src="https://img.shields.io/badge/Rust-CLI%20(0%20Crates)-CE422B?style=for-the-badge&logo=rust&logoColor=white" alt="Rust Zero Dependencies" />
   <img src="https://img.shields.io/badge/Python-Flask%20%2B%20SQLite-107C10?style=for-the-badge&logo=flask&logoColor=white" alt="Flask SQLite" />
   <img src="https://img.shields.io/badge/Network-100%25%20Offline-744DA9?style=for-the-badge" alt="100% Offline" />
-  <img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-CA5010?style=for-the-badge" alt="License" />
+  <img src="assets/readme/badge-licence.svg" alt="Licence: PolyForm Noncommercial 1.0.0" />
 </p>
 
 </div>
 
 ---
+
+**Licence:** PolyForm Noncommercial 1.0.0. See `LICENSE`.
 
 ## Core Capabilities
 
