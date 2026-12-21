@@ -1,7 +1,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="Homeopathy: Offline-first, open source - no account, no telemetry." width="100%">
+  <img src="assets/readme/card.svg" alt="Homeopathy: 100% Offline Hahnemannian Materia Medica, Differential Repertorizer, Organon of Medicine &amp; Case Journal Standalone zero-dependency Rust binaries (homeopathy.exe &amp; Homeopathy_GUI.exe) with all datasets and UI assets compressed inside - requiring zero external Python, Flask, or data folders at runtime." width="100%">
 </p>
 <!-- visual:end -->
 <div align="center">
